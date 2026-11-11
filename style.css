@@ -214,13 +214,13 @@ a {
 }
 
 #opening-hours {
-  background-color: var(--primary-color);
   padding: 80px 20px;
   text-align: center;
 }
 
 #opening-hours .content {
-  background-color: var(--secondary-color);
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
   max-width: 600px;
   margin: 0 auto;
   padding: 40px;
@@ -228,7 +228,7 @@ a {
 }
 
 #opening-hours h2 {
-  color: var(--text-color);
+  color: var(--secondary-color);
   margin-bottom: 25px;
 }
 
@@ -366,7 +366,6 @@ footer {
 /* Team Section */
 #Team {
   padding: 80px 8%;
-  background-color: var(--secondary-color);
   text-align: center;
 }
 
@@ -811,8 +810,8 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 12px 20px;
+    width: 200px;
+    border-radius: 8px;
 }
 
 .home-page .hero-image {
@@ -843,58 +842,7 @@ nav {
     line-height: 1.6;
 }
 
-.meal-slides {
-    display: flex;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: 15px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 15px 5px 25px;
-    scroll-snap-type: x mandatory;
-}
 
-.cards,
-.active-cards {
-    flex: 0 0 80%;
-    width: 80%;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 15px;
-    background-color: var(--secondary-color);
-    border: 2px solid transparent;
-    border-radius: 12px;
-    scroll-snap-align: center;
-}
-
-.cards {
-    flex-basis: 84%;
-    width: 84%;
-}
-
-.active-cards {
-    flex-basis: 92%;
-    width: 92%;
-    border-color: var(--primary-color);
-}
-
-.meal-slides img,
-.active-cards img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.meal-slides .active-cards img {
-    height: 210px;
-}
-
-.cards h3,
-.active-cards h3 {
-    font-size: 18px;
-    overflow-wrap: break-word;
-}
 
 /* Why choose us */
 
@@ -965,6 +913,12 @@ nav {
 #testimonials {
     padding: 45px 5%;
     text-align: center;
+}
+
+#testimonial h3 {
+    font-family: Arial, sans-serif;
+    color: var(--text-color);
+    font-size: 36px;
 }
 
 .testimonial-container {
@@ -1530,4 +1484,302 @@ footer p {
 /* Gallery images */
 .gallery-container img {
     border-radius: 12px;
+}
+
+
+/* HOMEPAGE SCROLL ANIMATIONS */
+
+.home-page .scroll-hidden {
+    opacity: 0;
+}
+
+/* Hero text - Fade in */
+.home-page .home-fade-in {
+    animation: homeFadeIn 1.3s ease forwards;
+}
+
+@keyframes homeFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Best Sellers - Zoom in */
+.home-page .home-zoom-in {
+    animation: homeZoomIn 1.2s ease forwards;
+}
+
+@keyframes homeZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Why Choose Us - Slide up */
+.home-page .home-slide-up {
+    animation: homeSlideUp 1.2s ease forwards;
+}
+
+@keyframes homeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Opening Hours - Slide from left */
+.home-page .home-slide-left {
+    animation: homeSlideLeft 1.2s ease forwards;
+}
+
+@keyframes homeSlideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Testimonials - Slide from right */
+.home-page .home-slide-right {
+    animation: homeSlideRight 1.2s ease forwards;
+}
+
+@keyframes homeSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Best Sellers Carousel */
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.meal-slides {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 5px;
+}
+
+.meal-slides .cards,
+.meal-slides .active-cards {
+    flex: 0 0 30%;
+    width: 30%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px;
+    background-color: var(--secondary-color);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.meal-slides .cards {
+    opacity: 0.65;
+    transform: scale(0.88);
+}
+
+.meal-slides .active-cards {
+    opacity: 1;
+    transform: scale(1.05);
+    
+    z-index: 2;
+}
+
+.meal-slides img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.meal-slides .active-cards img {
+    height: 200px;
+}
+
+.meal-slides h3 {
+    font-size: 16px;
+    overflow-wrap: break-word;
+}
+
+.carousel-btn {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.prev-btn {
+    left: 5px;
+}
+
+.next-btn {
+    right: 5px;
+}
+
+.carousel-btn:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .meal-slides .cards,
+    .meal-slides .active-cards {
+        flex-basis: 32%;
+    }
+
+    .meal-slides img {
+        height: 110px;
+    }
+
+    .meal-slides .active-cards img {
+        height: 130px;
+    }
+
+    .meal-slides h3 {
+        font-size: 12px;
+    }
+}
+.carousel-hidden {
+    display: none;
+}
+
+
+/* ABOUT PAGE TEXT ANIMATIONS */
+
+/* 1. About heading - Fade in */
+.about-page .about-fade-in {
+    animation: aboutFade 1.5s ease forwards;
+}
+
+@keyframes aboutFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 2. About paragraph - Slide up */
+.about-page .about-slide-up {
+    animation: slideUp 1.2s ease forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Mission text - Slide from left */
+.about-page .mission-slide-left {
+    animation: slideLeft 1.3s ease forwards;
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 4. Vision text - Slide from right */
+.about-page .vision-slide-right {
+    animation: slideRight 1.3s ease forwards;
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 5. Team heading - Zoom in */
+.about-page .team-zoom-in {
+    animation: zoomIn 1.2s ease forwards;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 6. Gallery heading - Fade and slide up */
+.about-page .gallery-fade-in {
+    animation: galleryFade 1.5s ease forwards;
+}
+
+@keyframes galleryFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide elements before they enter the screen */
+.about-page .scroll-hidden {
+    opacity: 0;
 }
