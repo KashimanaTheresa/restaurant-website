@@ -1661,21 +1661,88 @@ footer p {
 }
 
 @media (max-width: 600px) {
+    .carousel-wrapper {
+        box-sizing: border-box;
+        padding: 20px 36px;
+    }
+
     .meal-slides .cards,
     .meal-slides .active-cards {
-        flex-basis: 32%;
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .meal-slides .cards {
+        display: none;
+    }
+
+    .meal-slides .active-cards {
+        max-width: 340px;
+        transform: none;
+        padding: 12px;
+    }
+
+    .meal-slides {
+        touch-action: pan-y;
+        user-select: none;
     }
 
     .meal-slides img {
-        height: 110px;
-    }
-
-    .meal-slides .active-cards img {
-        height: 130px;
+        height: 180px;
     }
 
     .meal-slides h3 {
-        font-size: 12px;
+        font-size: 16px;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .prev-btn {
+        left: 0;
+    }
+
+    .next-btn {
+        right: 0;
+    }
+
+    .slide-in-next {
+        animation: meal-slide-in-next 0.25s ease-out;
+    }
+
+    .slide-in-previous {
+        animation: meal-slide-in-previous 0.25s ease-out;
+    }
+}
+
+@keyframes meal-slide-in-next {
+    from {
+        opacity: 0.5;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes meal-slide-in-previous {
+    from {
+        opacity: 0.5;
+        transform: translateX(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide-in-next,
+    .slide-in-previous {
+        animation: none;
     }
 }
 .carousel-hidden {

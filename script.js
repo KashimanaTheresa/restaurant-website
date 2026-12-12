@@ -95,7 +95,7 @@ if (carousel && nextButton && prevButton) {
 
     // Display the selected meal and its neighbours
     
-function showSlide(index) {
+function showSlide(index, direction) {
     currentIndex = getWrappedIndex(index);
 
     const previousIndex = getWrappedIndex(currentIndex - 1);
@@ -116,12 +116,16 @@ function showSlide(index) {
     orderedMeals.forEach((meal, position) => {
         meal.classList.remove("active-cards");
         meal.classList.add("cards");
+        meal.classList.remove("slide-in-next", "slide-in-previous");
 
         meal.classList.toggle("carousel-hidden", position > 2);
 
         if (position === 1) {
             meal.classList.remove("cards");
             meal.classList.add("active-cards");
+            if (direction) {
+                meal.classList.add(`slide-in-${direction}`);
+            }
         }
 
         carousel.appendChild(meal);
@@ -133,31 +137,45 @@ function showSlide(index) {
 
    // Next and previous buttons
 nextButton.addEventListener("click", () => {
-    console.log("Next button clicked");
-    showSlide(currentIndex + 1);
+    showSlide(currentIndex + 1, "next");
 });
 
 prevButton.addEventListener("click", () => {
-    console.log("Previous button clicked");
-    showSlide(currentIndex - 1);
+    showSlide(currentIndex - 1, "previous");
 });
 
-    // Support swiping on mobile devices
-    let touchStartX = 0;
+    let pointerStartX = null;
+    let activePointerId = null;
 
-    carousel.addEventListener("touchstart", (event) => {
-        touchStartX = event.changedTouches[0].screenX;
+    carousel.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary) return;
+
+        pointerStartX = event.clientX;
+        activePointerId = event.pointerId;
+        carousel.setPointerCapture(event.pointerId);
     });
 
-    carousel.addEventListener("touchend", (event) => {
-        const touchEndX = event.changedTouches[0].screenX;
-        const swipeDistance = touchEndX - touchStartX;
+    carousel.addEventListener("pointerup", (event) => {
+        if (event.pointerId !== activePointerId || pointerStartX === null) return;
+
+        const swipeDistance = event.clientX - pointerStartX;
+        pointerStartX = null;
+        activePointerId = null;
 
         if (swipeDistance < -50) {
-            showSlide(currentIndex + 1);
+            showSlide(currentIndex + 1, "next");
         } else if (swipeDistance > 50) {
-            showSlide(currentIndex - 1);
+            showSlide(currentIndex - 1, "previous");
         }
+    });
+
+    carousel.addEventListener("pointercancel", () => {
+        pointerStartX = null;
+        activePointerId = null;
+    });
+
+    carousel.addEventListener("dragstart", (event) => {
+        event.preventDefault();
     });
 
     // Display the initial arrangement

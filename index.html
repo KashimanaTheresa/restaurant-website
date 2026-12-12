@@ -3,12 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-
     <link rel="stylesheet" href="style.css" />
+    <SCript src="script.js" defer></SCript>
     <title>Food Domain Restaurant</title>
   </head>
   <body class="home-page">
@@ -43,32 +39,48 @@
         </div>
       </section>
 
-      <section id="best-sellers">
-        <h2>Our Best Sellers</h2>
-        <p>Some of our customer's favorite dishes</p>
-        <div class="meal-slides">
-          <div class="cards">
-            <img src="img/6192518231147457.jpg" alt="" />
-            <h3>Moi Moi</h3>
-            <p>$1.00</p>
-          </div>
-          <div class="cards">
-            <img src="img/afang-soup.jpg" alt="" />
-            <h3>Pounded Yam and Assorted Afang Soup</h3>
-            <p>$5.00</p>
-          </div>
-          <div class="active-cards">
-            <img src="img/Puff-Puff.jpg" alt="" />
-            <h3>Puff Puff</h3>
-            <p>A pack of 10 pieces <br />$2.00</p>
-          </div>
-          <div class="cards">
-            <img src="img/Nigerian-Fried-Rice.jpg" alt="" />
-            <h3>Fried Rice</h3>
-            <p>$5.00</p>
-          </div>
-        </div>
-      </section>
+      
+<section id="best-sellers">
+  <h2>Our Best Sellers</h2>
+  <p>Some of our customer's favorite dishes</p>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-btn prev-btn" aria-label="Previous meal">
+      &#10094;
+    </button>
+
+    <div class="meal-slides">
+      <div class="cards">
+        <img src="img/6192518231147457.jpg" alt="Moi Moi" />
+        <h3>Moi Moi</h3>
+        <p>$1.00</p>
+      </div>
+
+      <div class="cards">
+        <img src="img/afang-soup.jpg" alt="Afang Soup and Pounded Yam" />
+        <h3>Pounded Yam and Assorted Afang Soup</h3>
+        <p>$5.00</p>
+      </div>
+
+      <div class="active-cards">
+        <img src="img/Puff-Puff.jpg" alt="Puff Puff" />
+        <h3>Puff Puff</h3>
+        <p>A pack of 10 pieces <br />$2.00</p>
+      </div>
+
+      <div class="cards">
+        <img src="img/Nigerian-Fried-Rice.jpg" alt="Fried Rice" />
+        <h3>Fried Rice</h3>
+        <p>$5.00</p>
+      </div>
+    </div>
+
+    <button class="carousel-btn next-btn" aria-label="Next meal">
+      &#10095;
+    </button>
+  </div>
+</section>
+
 
       <section id="choose">
         <h2>Why Choose Us</h2>
